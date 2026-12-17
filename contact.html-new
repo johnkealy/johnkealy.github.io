@@ -10,8 +10,9 @@
       --brand: #003366;
       --brand-light: #1a5490;
       --gold: #FFC107;
+      --gold-dark: #8A6A00;
       --ink: #1f2937;
-      --muted: #64748b;
+      --muted: #5A6B7E;
       --bg: #f8fafc;
       --card: #ffffff;
       --border: #e2e8f0;
@@ -131,12 +132,12 @@
 
     .assurance { display: flex; gap: 34px; flex-wrap: wrap; justify-content: center; text-align: center; }
     .assurance .item { max-width: 240px; }
-    .assurance .item h4 { color: var(--brand); font-size: 0.95rem; margin-bottom: 6px; }
+    .assurance .item h3 { color: var(--brand); font-size: 0.95rem; margin-bottom: 6px; }
     .assurance .item p { color: var(--muted); font-size: 0.85rem; }
 
     footer.site-footer { background: #0b1e33; color: #94a8c0; padding: 48px 0 36px; font-size: 0.9rem; }
     .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
-    .footer-grid h4 { color: #fff; font-size: 0.95rem; margin-bottom: 14px; }
+    .footer-grid h3 { color: #fff; font-size: 0.95rem; margin-bottom: 14px; }
     .footer-grid ul { list-style: none; }
     .footer-grid ul li { padding: 4px 0; }
     .footer-grid a { color: #94a8c0; }
@@ -151,14 +152,47 @@
       .footer-grid { grid-template-columns: 1fr; }
       nav.main-nav { display: none; }
     }
-  </style>
+  
+    /* ---- Accessibility (WCAG 2.2 AA) ---- */
+    html { scroll-padding-top: 90px; }
+    [id] { scroll-margin-top: 90px; }
+    .skip-link {
+      position: absolute;
+      left: -10000px;
+      top: 0;
+      z-index: 200;
+      background: var(--brand);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 0 0 8px 0;
+      font-weight: 700;
+    }
+    .skip-link:focus { left: 0; color: #fff; outline: 3px solid var(--gold); }
+    #main-content:focus { outline: none; }
+    a:focus-visible, button:focus-visible, summary:focus-visible,
+    input:focus-visible, select:focus-visible, textarea:focus-visible, iframe:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .hamburger { min-width: 44px; min-height: 44px; padding: 10px; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="Lumentity home">
-      <svg width="40" height="40" viewBox="0 0 100 100" aria-label="Lumentity logo mark">
+      <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
         <g stroke="#003366" stroke-width="7" stroke-linecap="round">
           <line x1="50" y1="50" x2="50" y2="8"  /><polygon points="50,0 43,14 57,14" fill="#003366"/>
           <line x1="50" y1="50" x2="50" y2="92" /><polygon points="50,100 43,86 57,86" fill="#003366"/>
@@ -174,8 +208,8 @@
       <span class="brand-name">Lumentity</span>
     </a>
                 <div class="nav-container">
-      <button class="hamburger" aria-label="Toggle menu">☰</button>
-      <nav class="main-nav" aria-label="Main navigation">
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+      <nav class="main-nav" id="site-nav" aria-label="Main navigation">
         <a href="/services">Services</a>
         <a href="/about">Why Lumentity</a>
         <a href="/work">Our Work</a>
@@ -186,6 +220,19 @@
   </div>
 </header>
 
+<main id="main-content" tabindex="-1">
+<div class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Contact</div>
+    <h1>Start a conversation about your mission</h1>
+    <p class="lede">
+      Tell us what you're working on and what's in the way — we'll reply with honest
+      thoughts, whether or not it turns into a project.
+    </p>
+  </div>
+</div>
+
+
 <section>
   <div class="container">
     <div class="contact-grid">
@@ -193,6 +240,8 @@
       <!-- Live form: forms.zohopublic.com/jarthurkealygm1/form/ContactUs (Leads push to Zoho CRM).
            To replace with Zoho's official snippet: Share > Embed > JavaScript, swap between these markers. -->
       <div class="contact-form zf-wrap">
+        <h2>Send us a message</h2>
+        <p class="form-note">Use the form below, or write to us directly at talk@lumentity.com — it lands in our inbox and a senior person replies, usually within one business day.</p>
         <div id="zf_div_4-IKyTKIz5MSMzKO8wQCxSjZPztOQiLfSwQVf4EUdX8"></div>
         <script type="text/javascript">
           (function () {
@@ -200,6 +249,7 @@
               var f = document.createElement("iframe");
               f.src = "https://forms.zohopublic.com/jarthurkealygm1/form/ContactUs/formperma/4-IKyTKIz5MSMzKO8wQCxSjZPztOQiLfSwQVf4EUdX8?zf_rszfm=1";
               f.style.border = "none";
+              f.title = "Lumentity contact form";
               f.style.width = "100%";
               f.style.transition = "all 0.5s ease";
               var d = document.getElementById("zf_div_4-IKyTKIz5MSMzKO8wQCxSjZPztOQiLfSwQVf4EUdX8");
@@ -250,15 +300,15 @@
   <div class="container">
     <div class="assurance">
       <div class="item">
-        <h4>Senior people, end to end</h4>
+        <h3>Senior people, end to end</h3>
         <p>The people who reply to your message are the people who would do the work.</p>
       </div>
       <div class="item">
-        <h4>No pressure</h4>
+        <h3>No pressure</h3>
         <p>A discovery conversation is a conversation. We're comfortable being told "not now."</p>
       </div>
       <div class="item">
-        <h4>Your inbox is safe</h4>
+        <h3>Your inbox is safe</h3>
         <p>One reply, one follow-up if we miss each other — then we leave you alone.
         (We may still send you a Christmas card.)</p>
       </div>
@@ -266,15 +316,17 @@
   </div>
 </section>
 
+</main>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h4>Lumentity</h4>
+        <h3>Lumentity</h3>
         <p>Digital solutions to help mission-driven organizations succeed in a rapidly changing world.</p>
       </div>
       <div>
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>
           <li>AI &amp; Automation</li>
           <li>Digital Strategy</li>
@@ -283,7 +335,7 @@
         </ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul>
           <li><a href="/about">About Us</a></li>
           <li><a href="/work">Case Studies</a></li>
@@ -301,17 +353,39 @@
 
 
             <script>
-              document.querySelector('.hamburger').addEventListener('click', function() {
-                document.querySelector('.main-nav').classList.toggle('active');
-              });
-
-              // Close menu when clicking a link
-              document.querySelectorAll('.main-nav a').forEach(link => {
-                link.addEventListener('click', function() {
-                  document.querySelector('.main-nav').classList.remove('active');
-                });
-              });
-            </script>
+  (function () {
+    var btn = document.querySelector('.hamburger');
+    var nav = document.querySelector('.main-nav');
+    if (!btn || !nav) { return; }
+    function setMenu(open) {
+      nav.classList.toggle('active', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('active'));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('active')) {
+        setMenu(false);
+        btn.focus();
+      }
+    });
+    // Close the menu after following one of its links
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setMenu(false); });
+    });
+    // Highlight the current page in the nav
+    var path = location.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
+    nav.querySelectorAll('a').forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (!href || href.charAt(0) !== '/') { return; }
+      var target = href.replace(/\/$/, '').replace(/\.html$/, '') || '/';
+      if (path === target || (target !== '/' && path.indexOf(target + '/') === 0)) {
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+  })();
+</script>
             <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="LO1e8Fbqb0SazTFxNzDK8g==" data-cf-beacon='{"version":"2024.11.0","token":"36b4216ae2dc4d5488c249161e71fe1e","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

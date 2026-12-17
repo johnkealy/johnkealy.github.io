@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lumentity | Accessibility</title>
-  <meta name="description" content="Working draft of the Lumentity Accessibility page: our WCAG 2.1 AA commitment and how to report a barrier." />
+  <meta name="description" content="Working draft of the Lumentity Accessibility page: our WCAG 2.2 AA commitment and how to report a barrier." />
   <!-- Structured data (JSON-LD) -->
   <script type="application/ld+json">
   {
@@ -53,7 +53,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "@id": "https://lumentity.com/accessibility#webpage",
         "url": "https://lumentity.com/accessibility",
         "name": "Lumentity | Accessibility",
-        "description": "Working draft of the Lumentity Accessibility page: our WCAG 2.1 AA commitment and how to report a barrier.",
+        "description": "Working draft of the Lumentity Accessibility page: our WCAG 2.2 AA commitment and how to report a barrier.",
         "inLanguage": "en",
         "isPartOf": {
           "@id": "https://lumentity.com/#website"
@@ -88,8 +88,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       --brand: #003366;
       --brand-light: #1a5490;
       --gold: #FFC107;
+      --gold-dark: #8A6A00;
       --ink: #1f2937;
-      --muted: #64748b;
+      --muted: #5A6B7E;
       --bg: #f8fafc;
       --card: #ffffff;
       --border: #e2e8f0;
@@ -202,7 +203,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     footer.site-footer { background: #0b1e33; color: #94a8c0; padding: 48px 0 36px; font-size: 0.9rem; }
     .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
-    .footer-grid h4 { color: #fff; font-size: 0.95rem; margin-bottom: 14px; }
+    .footer-grid h3 { color: #fff; font-size: 0.95rem; margin-bottom: 14px; }
     .footer-grid ul { list-style: none; }
     .footer-grid ul li { padding: 4px 0; }
     .footer-grid a { color: #94a8c0; }
@@ -217,18 +218,51 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .page-hero h1 { font-size: 1.8rem; }
       nav.main-nav { display: none; }
     }
+  
+    /* ---- Accessibility (WCAG 2.2 AA) ---- */
+    html { scroll-padding-top: 90px; }
+    [id] { scroll-margin-top: 90px; }
+    .skip-link {
+      position: absolute;
+      left: -10000px;
+      top: 0;
+      z-index: 200;
+      background: var(--brand);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 0 0 8px 0;
+      font-weight: 700;
+    }
+    .skip-link:focus { left: 0; color: #fff; outline: 3px solid var(--gold); }
+    #main-content:focus { outline: none; }
+    a:focus-visible, button:focus-visible, summary:focus-visible,
+    input:focus-visible, select:focus-visible, textarea:focus-visible, iframe:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .hamburger { min-width: 44px; min-height: 44px; padding: 10px; line-height: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KBS99FPB"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="Lumentity home">
-      <svg width="40" height="40" viewBox="0 0 100 100" aria-label="Lumentity logo mark">
+      <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
         <g stroke="#003366" stroke-width="7" stroke-linecap="round">
           <line x1="50" y1="50" x2="50" y2="8"  /><polygon points="50,0 43,14 57,14" fill="#003366"/>
           <line x1="50" y1="50" x2="50" y2="92" /><polygon points="50,100 43,86 57,86" fill="#003366"/>
@@ -244,8 +278,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="brand-name">Lumentity</span>
     </a>
     <div class="nav-container">
-      <button class="hamburger" aria-label="Toggle menu">☰</button>
-      <nav class="main-nav" aria-label="Main navigation">
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+      <nav class="main-nav" id="site-nav" aria-label="Main navigation">
         <a href="/services">Services</a>
         <a href="/about">Why Lumentity</a>
         <a href="/work">Our Work</a>
@@ -256,12 +290,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </header>
 
+<main id="main-content" tabindex="-1">
+
 <div class="page-hero">
   <div class="container">
     <div class="eyebrow">Accessibility</div>
     <h1>Built to be usable by everyone</h1>
     <p class="lede">
-      We hold this site — and the client work we deliver — to WCAG 2.1 Level AA. We test,
+      We hold this site <strong>and the client work we deliver</strong> to WCAG 2.2 Level AA. We test,
       we measure, and we report real conformance numbers, because "100% accessible" is a
       claim nobody can honestly make.
     </p>
@@ -274,34 +310,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="doc-group">
       <h2>Our commitment</h2>
-      <p>WCAG 2.1 Level AA is our target for this site and a written requirement in our client engagements. Accessibility isn't a feature we add at the end — it's part of how we design, build, and maintain, and it's one of the disciplines both founders have worked in for decades.</p>
+      <p>WCAG 2.2 Level AA is our target for this site and a written requirement in our client engagements. Accessibility isn't a feature we add at the end, it's part of how we design, build, and maintain, and it's one of the disciplines both founders have worked in for decades.</p>
     </div>
 
     <div class="doc-group">
       <h2>What we do on this site</h2>
       <ul>
-        <li>Color contrast for every text/background pairing is checked against WCAG ratios before it ships — no exceptions, no "close enough."</li>
-        <li>Navigation works by keyboard alone, with a visible focus indicator on every interactive element.</li>
-        <li>The logo and icons carry text alternatives (<code>aria-label</code>), and the mobile menu has an accessible name.</li>
+        <li>Color contrast for every text/background pairing is checked against WCAG 2.2 AA ratios (at least 4.5:1 for normal text).</li>
+        <li>Navigation works by keyboard alone, with a visible focus indicator on every interactive element, and the mobile menu reports its open/closed state and can be closed with the Escape key.</li>
+        <li>A "Skip to main content" link and real landmarks (header, navigation, main content, footer) let keyboard and screen-reader users bypass repeated blocks.</li>
+        <li>Decorative icons are hidden from assistive technology (<code>aria-hidden</code>); meaningful graphics such as the chaos-star mark carry a text alternative (<code>role="img"</code> plus a label).</li>
         <li>Headings are real headings in order, so screen readers and keyboard users can navigate by structure.</li>
-        <li>No auto-playing media, no flashing content, no motion that can't be avoided.</li>
-        <li>The layout reflows at small widths and with zoomed text instead of breaking.</li>
+        <li>No auto-playing media, no flashing content, and motion is disabled when your system requests reduced motion.</li>
+        <li>The layout reflows at small widths and with zoomed text instead of breaking, and in-page anchor targets are never hidden under the sticky header.</li>
       </ul>
     </div>
 
     <div class="doc-group">
       <h2>How we test</h2>
-      <p>Every page gets automated accessibility checks plus a manual keyboard-only pass before release, and we re-check after changes. We fix what we find — and we'd rather ship a smaller site that works for everyone than a fancier one that doesn't.</p>
+      <p>Every page gets automated accessibility checks — an in-repo static checker (<code>a11y_check.py</code>) covering landmarks, heading order, link and button names, ARIA state on the mobile menu, focus visibility, target sizes, and contrast ratios computed from the site's own CSS — plus a manual keyboard-only pass before release. We re-check after every change, and we fix what we find.</p>
     </div>
 
     <div class="doc-group">
       <h2>Honest status and known limitations</h2>
-      <p>This site is a working draft under active audit. We report actual conformance figures rather than blanket claims, and any known limitations will be listed on this page as audits complete — not hidden in a footer.</p>
+      <p>This site is a working draft under active audit. We report actual conformance figures rather than blanket claims, and any known limitations will be listed on this page as audits complete.</p>
     </div>
 
     <div class="doc-group">
       <h2>Report a barrier</h2>
-      <p>If something on this site blocks you — a page, a form, a menu — that's a bug, and we want to hear about it. Email <a href="mailto:talk@lumentity.com">talk@lumentity.com</a> with the page URL and what happened (your device, browser, and any assistive technology you use helps us reproduce it). A founder reads every report, and we'll tell you what we find and fix.</p>
+      <p>If something on this site blocks you that's a bug, and we want to hear about it. Email <a href="mailto:talk@lumentity.com">talk@lumentity.com</a> with the page URL and what happened (your device, browser, and any assistive technology you use helps us reproduce it). A founder reads every report, and we'll tell you what we find and fix.</p>
     </div>
 
     <div class="doc-group">
@@ -314,20 +351,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cta-band">
   <div class="container">
     <h2>Hit a barrier on this site?</h2>
-    <p>That's a bug — tell us and we'll fix it. A founder reads every report ourselves.</p>
+    <p>That's a bug. Tell us and we'll fix it. A founder reads every report ourselves.</p>
     <a class="btn btn-gold" href="mailto:talk@lumentity.com">Report a Barrier</a>
   </div>
 </section>
+
+</main>
 
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h4>Lumentity</h4>
+        <h3>Lumentity</h3>
         <p>Digital solutions to help mission-driven organizations succeed in a rapidly changing world.</p>
       </div>
       <div>
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>
           <li>AI &amp; Automation</li>
           <li>Digital Strategy</li>
@@ -336,7 +375,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul>
           <li><a href="/about">About Us</a></li>
           <li><a href="/work">Case Studies</a></li>
@@ -353,17 +392,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
             <script>
-              document.querySelector('.hamburger').addEventListener('click', function() {
-                document.querySelector('.main-nav').classList.toggle('active');
-              });
-
-              // Close menu when clicking a link
-              document.querySelectorAll('.main-nav a').forEach(link => {
-                link.addEventListener('click', function() {
-                  document.querySelector('.main-nav').classList.remove('active');
-                });
-              });
-            </script>
+  (function () {
+    var btn = document.querySelector('.hamburger');
+    var nav = document.querySelector('.main-nav');
+    if (!btn || !nav) { return; }
+    function setMenu(open) {
+      nav.classList.toggle('active', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('active'));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('active')) {
+        setMenu(false);
+        btn.focus();
+      }
+    });
+    // Close the menu after following one of its links
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setMenu(false); });
+    });
+    // Highlight the current page in the nav
+    var path = location.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
+    nav.querySelectorAll('a').forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (!href || href.charAt(0) !== '/') { return; }
+      var target = href.replace(/\/$/, '').replace(/\.html$/, '') || '/';
+      if (path === target || (target !== '/' && path.indexOf(target + '/') === 0)) {
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+  })();
+</script>
 
 </body>
 </html>
