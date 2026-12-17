@@ -31,7 +31,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
     header.site-header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1080px; margin: 0 auto; }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
     .brand-name { font-size: 1.35rem; font-weight: 700; color: var(--brand); letter-spacing: 0.01em; }
     nav.main-nav {
             display: flex;
@@ -168,7 +168,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand">
+    <a class="brand" href="/" aria-label="Lumentity home">
       <svg width="40" height="40" viewBox="0 0 100 100" aria-label="Lumentity logo mark">
         <g stroke="#003366" stroke-width="7" stroke-linecap="round">
           <line x1="50" y1="50" x2="50" y2="8"  /><polygon points="50,0 43,14 57,14" fill="#003366"/>
@@ -183,7 +183,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <circle cx="50" cy="50" r="9" fill="#003366"/>
       </svg>
       <span class="brand-name">Lumentity</span>
-    </div>
+    </a>
                 <div class="nav-container">
       <button class="hamburger" aria-label="Toggle menu">☰</button>
       <nav class="main-nav" aria-label="Main navigation">
