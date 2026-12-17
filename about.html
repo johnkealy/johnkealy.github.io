@@ -12,6 +12,77 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lumentity | About Us</title>
   <meta name="description" content="Working draft of the Lumentity About Us page, including Our People and Mission & Values." />
+  <!-- Structured data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://lumentity.com/#organization",
+        "name": "Lumentity",
+        "url": "https://lumentity.com/",
+        "logo": "https://lumentity.com/icons/icon-512.png",
+        "email": "talk@lumentity.com",
+        "description": "Digital solutions to help mission-driven organizations succeed in a rapidly changing world.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "643 Madrid",
+          "addressLocality": "San Francisco",
+          "addressRegion": "CA",
+          "postalCode": "94112",
+          "addressCountry": "US"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/lumentity"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://lumentity.com/#website",
+        "url": "https://lumentity.com/",
+        "name": "Lumentity",
+        "description": "Digital solutions to help mission-driven organizations succeed in a rapidly changing world.",
+        "publisher": {
+          "@id": "https://lumentity.com/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://lumentity.com/about#webpage",
+        "url": "https://lumentity.com/about",
+        "name": "Lumentity | About Us",
+        "description": "Working draft of the Lumentity About Us page, including Our People and Mission & Values.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://lumentity.com/#website"
+        },
+        "about": {
+          "@id": "https://lumentity.com/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://lumentity.com/about#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://lumentity.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About Us",
+            "item": "https://lumentity.com/about"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --brand: #003366;
